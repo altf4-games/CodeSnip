@@ -89,7 +89,7 @@ app.get(`/docs/:id`, async (req, res) => {
     }
 
     // Redirect to the Cloudinary URL
-    res.redirect(data.rows[0].link);
+    res.redirect(data.rows[0].body);
   } catch (error) {
     console.error("Error retrieving document:", error);
     res.status(500).send("Internal Server Error");
@@ -113,12 +113,12 @@ const set_test_data = async (id, data) => {
 };
 
 const get_doc_data = async (id) => {
-  const { rows } = await sql`SELECT link FROM DB WHERE id = ${id};`;
+  const { rows } = await sql`SELECT body FROM DB WHERE id = ${id};`;
   return { rows };
 };
 
 const set_doc_data = async (id, link) => {
-  await sql`CREATE TABLE IF NOT EXISTS DB (id SERIAL PRIMARY KEY, body TEXT, link TEXT);`;
-  await sql`INSERT INTO DB (id, link) VALUES (${id}, ${link}) 
-            ON CONFLICT (id) DO UPDATE SET link = ${link};`;
+  await sql`CREATE TABLE IF NOT EXISTS DB (id SERIAL PRIMARY KEY, body TEXT);`;
+  await sql`INSERT INTO DB (id, body) VALUES (${id}, ${link}) 
+            ON CONFLICT (id) DO UPDATE SET body = ${link};`;
 };
