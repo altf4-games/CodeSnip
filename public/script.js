@@ -99,6 +99,61 @@ const search = () => {
     window.open(url);
 };
 
+const handleFileSelect = async () => {
+    const fileInput = document.getElementById('file-input');
+    const file = fileInput.files[0];
+    
+    if (!file) {
+        return;
+    }
+
+    if (checkIfIDInRange() == false) {
+        fileInput.value = ''; // Reset file input
+        return;
+    }
+
+    if (await checkIfIDExists() == true) {
+        fileInput.value = ''; // Reset file input
+        return;
+    }
+
+    // Convert file to base64
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+        try {
+            const fileData = e.target.result;
+            
+            const response = await fetch('/docs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    "id": idInput.value,
+                    "fileData": fileData,
+                }),
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert(`File uploaded successfully! ID: ${result.id}\nURL: ${result.url}`);
+                window.open(`/docs/${result.id}`, '_blank');
+            } else {
+                alert('Error uploading file');
+            }
+            
+            fileInput.value = ''; // Reset file input
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error uploading file');
+            fileInput.value = ''; // Reset file input
+        }
+    };
+    
+    reader.readAsDataURL(file);
+};
+
 let darkMode = true;
 const darkModeToggle = () => {
     darkMode = !darkMode;

@@ -51,6 +51,7 @@ body {
 #settings {
     padding: 20px;
     display: flex;
+    align-items: center;
 }
 
 .id {
@@ -75,6 +76,27 @@ body {
 
 #submit-btn:hover {
     background-color: #45a049;
+}
+
+.separator {
+    margin: 0 10px;
+    margin-bottom: 10px;
+    color: #abb2bf;
+    font-size: 0.9em;
+}
+
+#upload-btn {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2196F3;
+    color: #fff;
+    cursor: pointer;
+}
+
+#upload-btn:hover {
+    background-color: #0b7dda;
 }
 
 #search-btn {
