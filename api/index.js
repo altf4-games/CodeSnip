@@ -17,7 +17,7 @@ cloudinary.config({
 });
 
 app.post("/send", async (req, res) => {
-  await set_test_data(req.body.id, req.body.body);
+  await set_test_data(req.body?.id, req.body?.body);
   res.json({ status: "ok" });
 });
 
@@ -39,7 +39,7 @@ app.get(`/raw/:id`, async (req, res) => {
 
 app.post(`/docs`, async (req, res) => {
   try {
-    const { id, fileData, resourceType } = req.body;
+    const { id, fileData, resourceType } = req.body ?? {};
 
     if (!id) {
       res.status(400).json({ error: "No ID provided" });
